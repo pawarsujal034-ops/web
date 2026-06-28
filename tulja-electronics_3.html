@@ -1,0 +1,2081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tulja Electronics - Your Trusted Electronics Store. Best prices on smartphones, laptops, TVs, home appliances and more with easy EMI options.">
+<meta name="keywords" content="electronics store, smartphones, laptops, TVs, home appliances, EMI, Tulja Electronics">
+<title>Tulja Electronics - Your Trusted Electronics Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --black: #0a0a0f;
+  --dark: #111118;
+  --dark2: #1a1a24;
+  --dark3: #22222e;
+  --white: #ffffff;
+  --off-white: #f0f0f5;
+  --royal-blue: #1a3aff;
+  --blue-mid: #2952ff;
+  --blue-light: #4a6fff;
+  --blue-glow: rgba(26,58,255,0.3);
+  --gold: #d4af37;
+  --gold-light: #f0d060;
+  --gold-glow: rgba(212,175,55,0.3);
+  --text-main: #e8e8f0;
+  --text-muted: #9090a8;
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.1);
+  --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.light-mode {
+  --black: #f5f5fa;
+  --dark: #eaeaf5;
+  --dark2: #e0e0ee;
+  --dark3: #d0d0e0;
+  --white: #0a0a0f;
+  --off-white: #111118;
+  --text-main: #111118;
+  --text-muted: #50506a;
+  --glass: rgba(0,0,0,0.04);
+  --glass-border: rgba(0,0,0,0.1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--black);
+  color: var(--text-main);
+  overflow-x: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+
+/* ── LOADER ── */
+#loader {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--dark);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+#loader.hide { opacity: 0; visibility: hidden; }
+.loader-logo { font-size: 2rem; font-weight: 800; letter-spacing: 2px; }
+.loader-logo span { color: var(--gold); }
+.loader-bar {
+  width: 200px; height: 3px; background: var(--dark3);
+  border-radius: 10px; margin-top: 20px; overflow: hidden;
+}
+.loader-fill {
+  height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--royal-blue), var(--gold));
+  border-radius: 10px;
+  animation: loadFill 1.8s ease forwards;
+}
+@keyframes loadFill { to { width: 100%; } }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--royal-blue); border-radius: 3px; }
+
+/* ── NAVBAR ── */
+#navbar {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  padding: 0 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+  background: rgba(10,10,15,0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition);
+}
+#navbar.scrolled { height: 60px; background: rgba(10,10,15,0.95); }
+.nav-brand {
+  font-size: 1.4rem; font-weight: 800; letter-spacing: 1px;
+  text-decoration: none; color: var(--white);
+}
+.nav-brand span { color: var(--gold); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: var(--text-muted); text-decoration: none;
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.5px;
+  transition: var(--transition); position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--royal-blue), var(--gold));
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+.nav-icon-btn {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  color: var(--text-muted); width: 38px; height: 38px;
+  border-radius: 10px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; transition: var(--transition);
+}
+.nav-icon-btn:hover { color: var(--gold); border-color: var(--gold); }
+#theme-toggle { font-size: 1rem; }
+.cart-count {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--gold); color: var(--black);
+  font-size: 0.6rem; font-weight: 700;
+  width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-cta {
+  background: linear-gradient(135deg, var(--royal-blue), #0028cc);
+  color: white; border: none; padding: 8px 20px;
+  border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer; transition: var(--transition);
+  text-decoration: none;
+}
+.nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--blue-glow); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--text-main); border-radius: 2px; transition: var(--transition);
+}
+.search-overlay {
+  position: fixed; inset: 0; z-index: 1100;
+  background: rgba(0,0,0,0.9); display: none;
+  align-items: center; justify-content: center;
+}
+.search-overlay.active { display: flex; }
+.search-box {
+  width: min(600px, 90vw);
+  display: flex; gap: 12px;
+}
+.search-box input {
+  flex: 1; padding: 16px 20px; border-radius: 14px;
+  background: var(--dark2); border: 1px solid var(--glass-border);
+  color: var(--text-main); font-size: 1.1rem; font-family: 'Poppins', sans-serif;
+  outline: none;
+}
+.search-box input:focus { border-color: var(--royal-blue); }
+.search-box button {
+  background: var(--royal-blue); color: white; border: none;
+  padding: 16px 20px; border-radius: 14px; font-size: 1rem; cursor: pointer;
+}
+.close-search {
+  position: absolute; top: 20px; right: 30px;
+  background: none; border: none; color: white;
+  font-size: 1.8rem; cursor: pointer;
+}
+
+/* ── MOBILE NAV ── */
+.mobile-nav {
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(10,10,15,0.98); backdrop-filter: blur(20px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2rem; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.mobile-nav.open { transform: translateX(0); }
+.mobile-nav a {
+  color: var(--text-main); text-decoration: none; font-size: 1.4rem; font-weight: 600;
+  transition: var(--transition);
+}
+.mobile-nav a:hover { color: var(--gold); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  background: var(--dark);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(26,58,255,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 90% 80%, rgba(212,175,55,0.12) 0%, transparent 50%),
+    linear-gradient(160deg, #080810 0%, #0e0e1a 50%, #090912 100%);
+}
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: linear-gradient(var(--glass-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.hero-particles { position: absolute; inset: 0; overflow: hidden; }
+.particle {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, var(--royal-blue), transparent);
+  animation: float-particle 8s infinite ease-in-out;
+  opacity: 0.15;
+}
+@keyframes float-particle {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-40px) scale(1.1); }
+}
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  padding: 0 20px; max-width: 900px; width: 100%;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  padding: 8px 20px; border-radius: 50px; font-size: 0.8rem;
+  color: var(--gold); font-weight: 500; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 2rem; backdrop-filter: blur(10px);
+  animation: fadeDown 0.8s ease both;
+}
+.hero-badge::before { content: '★'; color: var(--gold); }
+.hero-title {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 900; line-height: 1.08; letter-spacing: -1px;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+.hero-title .line1 { display: block; color: var(--white); }
+.hero-title .line2 {
+  display: block;
+  background: linear-gradient(135deg, var(--royal-blue) 0%, var(--gold) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.2rem); color: var(--text-muted);
+  max-width: 600px; margin: 0 auto 3rem; line-height: 1.7;
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+.hero-btns {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeUp 0.8s ease 0.6s both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--royal-blue), #0028cc);
+  color: white; border: none; padding: 16px 36px;
+  border-radius: 14px; font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: var(--transition); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 30px var(--blue-glow);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(26,58,255,0.5); }
+.btn-secondary {
+  background: var(--glass); color: var(--white);
+  border: 1px solid var(--glass-border); padding: 16px 36px;
+  border-radius: 14px; font-size: 1rem; font-weight: 700;
+  cursor: pointer; transition: var(--transition); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover {
+  background: var(--glass-border); transform: translateY(-3px);
+  border-color: var(--gold); color: var(--gold);
+}
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%;
+  transform: translateX(-50%); animation: bounce 2s infinite;
+  color: var(--text-muted); font-size: 1.5rem; cursor: pointer;
+}
+@keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(10px)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── STATS ── */
+.stats-strip {
+  background: var(--dark2);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 3rem 5%;
+}
+.stats-grid {
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 2rem; text-align: center;
+}
+.stat-item {}
+.stat-num {
+  font-size: 2.5rem; font-weight: 900; letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--royal-blue), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.stat-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 500; margin-top: 4px; }
+
+/* ── SECTIONS ── */
+section { padding: 6rem 5%; }
+.section-header { text-align: center; margin-bottom: 4rem; }
+.section-eyebrow {
+  display: inline-block; font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 3px; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1rem; padding: 6px 16px;
+  background: rgba(212,175,55,0.1); border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 50px;
+}
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800;
+  letter-spacing: -0.5px; color: var(--white); margin-bottom: 1rem;
+}
+.section-title span {
+  background: linear-gradient(135deg, var(--royal-blue), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.section-sub { font-size: 1rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+.max-w { max-width: 1200px; margin: 0 auto; }
+
+/* ── ABOUT ── */
+#about { background: var(--dark); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+  align-items: center;
+}
+.about-visual {
+  position: relative;
+}
+.about-img-wrap {
+  border-radius: 24px; overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: linear-gradient(135deg, var(--dark2), var(--dark3));
+  aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem;
+}
+.about-badge-float {
+  position: absolute; bottom: -20px; right: -20px;
+  background: linear-gradient(135deg, var(--gold), #a07830);
+  color: var(--black); padding: 20px 24px; border-radius: 18px;
+  font-weight: 800; text-align: center; font-size: 0.85rem;
+  box-shadow: 0 10px 40px var(--gold-glow);
+}
+.about-badge-float .num { font-size: 2rem; display: block; }
+.about-text .lead {
+  font-size: 1.05rem; line-height: 1.9; color: var(--text-muted); margin-bottom: 2rem;
+}
+.about-cards {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+}
+.about-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 16px; padding: 1.2rem; transition: var(--transition);
+}
+.about-card:hover { border-color: var(--royal-blue); transform: translateY(-3px); }
+.about-card-icon { font-size: 1.6rem; margin-bottom: 8px; }
+.about-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.about-card p { font-size: 0.8rem; color: var(--text-muted); }
+
+/* ── CATEGORIES ── */
+#categories { background: var(--black); }
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1.2rem;
+}
+.cat-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 20px; padding: 2rem 1rem;
+  text-align: center; cursor: pointer; transition: var(--transition);
+  text-decoration: none; color: var(--text-main);
+  display: block; position: relative; overflow: hidden;
+}
+.cat-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(26,58,255,0.15), rgba(212,175,55,0.08));
+  opacity: 0; transition: var(--transition);
+}
+.cat-card:hover::before { opacity: 1; }
+.cat-card:hover { transform: translateY(-6px); border-color: var(--royal-blue); box-shadow: 0 15px 40px var(--blue-glow); }
+.cat-icon { font-size: 2.4rem; margin-bottom: 12px; display: block; }
+.cat-card h3 { font-size: 0.85rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.cat-card p { font-size: 0.75rem; color: var(--text-muted); }
+.cat-card .cat-arrow {
+  display: inline-block; font-size: 0.7rem; color: var(--royal-blue);
+  margin-top: 8px; opacity: 0; transform: translateX(-4px); transition: var(--transition);
+}
+.cat-card:hover .cat-arrow { opacity: 1; transform: translateX(0); }
+
+/* ── OFFERS ── */
+#offers { background: var(--dark); }
+.offers-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;
+}
+.offer-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 24px; padding: 2rem; position: relative; overflow: hidden;
+  transition: var(--transition);
+}
+.offer-card::after {
+  content: ''; position: absolute; top: -50%; right: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(circle, rgba(212,175,55,0.06), transparent 60%);
+  pointer-events: none;
+}
+.offer-card:hover { transform: translateY(-6px); border-color: var(--gold); box-shadow: 0 20px 50px var(--gold-glow); }
+.offer-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  background: linear-gradient(135deg, var(--royal-blue), #0028cc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.2rem;
+  box-shadow: 0 8px 20px var(--blue-glow);
+}
+.offer-card.gold-card .offer-icon { background: linear-gradient(135deg, #c8962a, #d4af37); box-shadow: 0 8px 20px var(--gold-glow); }
+.offer-card h3 { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.offer-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; }
+.offer-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase; padding: 4px 12px;
+  border-radius: 50px; margin-top: 14px;
+  background: rgba(212,175,55,0.15); color: var(--gold);
+  border: 1px solid rgba(212,175,55,0.3);
+}
+
+/* ── FEATURED PRODUCTS ── */
+#products { background: var(--black); }
+.products-filter {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  justify-content: center; margin-bottom: 3rem;
+}
+.filter-btn {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  color: var(--text-muted); padding: 8px 20px;
+  border-radius: 50px; font-size: 0.82rem; font-weight: 500;
+  cursor: pointer; transition: var(--transition);
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--royal-blue); color: white; border-color: var(--royal-blue);
+}
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.5rem;
+}
+.product-card {
+  background: var(--dark2); border: 1px solid var(--glass-border);
+  border-radius: 20px; overflow: hidden; transition: var(--transition);
+  position: relative;
+}
+.product-card:hover { transform: translateY(-8px); border-color: var(--royal-blue); box-shadow: 0 20px 50px var(--blue-glow); }
+.product-img {
+  height: 200px; background: var(--dark3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem; position: relative; overflow: hidden;
+}
+.product-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.4) 100%);
+}
+.badge-wrap { position: absolute; top: 12px; left: 12px; z-index: 2; display: flex; gap: 6px; }
+.badge {
+  font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 50px;
+}
+.badge-discount { background: #e53e3e; color: white; }
+.badge-new { background: var(--gold); color: var(--black); }
+.wishlist-btn {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); border: none; color: white;
+  font-size: 0.9rem; cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(10px);
+}
+.wishlist-btn:hover, .wishlist-btn.active { background: #e53e3e; }
+.product-info { padding: 1.2rem; }
+.product-rating { display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
+.product-rating .stars { color: var(--gold); font-size: 0.8rem; }
+.product-rating .count { font-size: 0.75rem; color: var(--text-muted); }
+.product-name { font-size: 0.92rem; font-weight: 600; color: var(--white); margin-bottom: 8px; line-height: 1.4; }
+.product-price { display: flex; align-items: center; gap: 8px; margin-bottom: 1rem; }
+.price-now { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
+.price-old { font-size: 0.82rem; color: var(--text-muted); text-decoration: line-through; }
+.btn-buy {
+  width: 100%; background: linear-gradient(135deg, var(--royal-blue), #0028cc);
+  color: white; border: none; padding: 11px; border-radius: 12px;
+  font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: var(--transition);
+  font-family: 'Poppins', sans-serif;
+}
+.btn-buy:hover { box-shadow: 0 8px 25px var(--blue-glow); transform: translateY(-1px); }
+
+/* ── BRANDS ── */
+#brands { background: var(--dark); overflow: hidden; }
+.brands-track-wrap { overflow: hidden; }
+.brands-track {
+  display: flex; gap: 2rem;
+  animation: marquee 25s linear infinite;
+  width: max-content;
+}
+.brands-track2 {
+  animation-direction: reverse;
+  margin-top: 1.5rem;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+.brand-pill {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  padding: 12px 28px; border-radius: 50px; white-space: nowrap;
+  font-size: 0.9rem; font-weight: 700; color: var(--text-muted);
+  transition: var(--transition); cursor: default; flex-shrink: 0;
+}
+.brand-pill:hover { color: var(--white); border-color: var(--gold); background: rgba(212,175,55,0.08); }
+
+/* ── FINANCE ── */
+#finance { background: var(--black); }
+.finance-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+}
+.finance-cards {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.finance-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 20px; padding: 1.5rem; text-align: center; transition: var(--transition);
+}
+.finance-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.finance-card-icon { font-size: 2rem; margin-bottom: 10px; }
+.finance-card h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.finance-card p { font-size: 0.8rem; color: var(--text-muted); }
+.emi-calc {
+  background: var(--dark2); border: 1px solid var(--glass-border);
+  border-radius: 24px; padding: 2.5rem;
+}
+.emi-calc h3 { font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+.emi-calc p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem; }
+.calc-field { margin-bottom: 1.2rem; }
+.calc-field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+.calc-field input, .calc-field select {
+  width: 100%; padding: 12px 16px; border-radius: 12px;
+  background: var(--dark3); border: 1px solid var(--glass-border);
+  color: var(--text-main); font-size: 0.9rem; font-family: 'Poppins', sans-serif;
+  outline: none; transition: var(--transition);
+}
+.calc-field input:focus, .calc-field select:focus { border-color: var(--royal-blue); }
+.calc-result {
+  background: linear-gradient(135deg, rgba(26,58,255,0.15), rgba(212,175,55,0.08));
+  border: 1px solid var(--glass-border); border-radius: 16px;
+  padding: 1.2rem; margin-top: 1.2rem; text-align: center;
+  display: none;
+}
+.calc-result .emi-amount { font-size: 2rem; font-weight: 900; color: var(--gold); }
+.calc-result p { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+
+/* ── WHY CHOOSE US ── */
+#why { background: var(--dark); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;
+}
+.why-card {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 24px; padding: 2rem; text-align: center; transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+.why-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(26,58,255,0.1), transparent);
+  opacity: 0; transition: var(--transition);
+}
+.why-card:hover::before { opacity: 1; }
+.why-card:hover { transform: translateY(-6px); border-color: var(--royal-blue); box-shadow: 0 15px 40px var(--blue-glow); }
+.why-icon {
+  width: 70px; height: 70px; border-radius: 20px;
+  background: linear-gradient(135deg, var(--royal-blue), #0028cc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; margin: 0 auto 1.2rem;
+  box-shadow: 0 8px 20px var(--blue-glow); transition: var(--transition);
+}
+.why-card:hover .why-icon { transform: scale(1.1) rotate(-5deg); }
+.why-card h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.why-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.7; }
+
+/* ── REVIEWS ── */
+#reviews { background: var(--black); }
+.reviews-slider { position: relative; overflow: hidden; }
+.reviews-track {
+  display: flex; gap: 1.5rem;
+  transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+.review-card {
+  background: var(--dark2); border: 1px solid var(--glass-border);
+  border-radius: 24px; padding: 2rem; flex-shrink: 0;
+  width: calc(33.333% - 1rem); transition: var(--transition);
+}
+.review-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+.review-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--royal-blue), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; font-weight: 700; color: white; flex-shrink: 0;
+}
+.review-meta h4 { font-size: 0.95rem; font-weight: 700; color: var(--white); }
+.review-meta span { font-size: 0.78rem; color: var(--text-muted); }
+.review-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 12px; }
+.review-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.8; font-style: italic; }
+.slider-controls { display: flex; justify-content: center; gap: 12px; margin-top: 2.5rem; }
+.slider-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  color: var(--text-muted); font-size: 1rem; cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.slider-btn:hover { background: var(--royal-blue); color: white; border-color: var(--royal-blue); }
+.slider-dots { display: flex; gap: 8px; align-items: center; }
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--dark3); cursor: pointer; transition: var(--transition);
+}
+.dot.active { background: var(--royal-blue); width: 24px; border-radius: 4px; }
+
+/* ── GALLERY ── */
+#gallery { background: var(--dark); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 180px);
+  gap: 12px;
+}
+.gallery-item {
+  border-radius: 16px; overflow: hidden; cursor: pointer;
+  background: var(--dark3); position: relative;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; transition: var(--transition);
+  border: 1px solid var(--glass-border);
+}
+.gallery-item:hover { transform: scale(0.98); border-color: var(--royal-blue); }
+.gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; font-size: 5rem; }
+.gallery-item:nth-child(5) { grid-column: span 2; }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.8) 100%);
+  display: flex; align-items: flex-end; padding: 1rem;
+  opacity: 0; transition: var(--transition);
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-overlay span { font-size: 0.82rem; color: white; font-weight: 600; }
+
+/* ── FAQ ── */
+#faq { background: var(--black); }
+.faq-list { max-width: 800px; margin: 0 auto; }
+.faq-item {
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 16px; margin-bottom: 12px; overflow: hidden; transition: var(--transition);
+}
+.faq-item.open { border-color: var(--royal-blue); }
+.faq-q {
+  padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+  cursor: pointer; transition: var(--transition);
+}
+.faq-q:hover { background: rgba(26,58,255,0.05); }
+.faq-q span { font-size: 0.95rem; font-weight: 600; color: var(--white); }
+.faq-icon {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--dark3); color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; flex-shrink: 0; transition: var(--transition);
+}
+.faq-item.open .faq-icon { background: var(--royal-blue); color: white; transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s ease;
+  font-size: 0.88rem; color: var(--text-muted); line-height: 1.8;
+  padding: 0 1.5rem;
+}
+.faq-item.open .faq-a { max-height: 200px; padding: 0 1.5rem 1.2rem; }
+
+/* ── CONTACT ── */
+#contact { background: var(--dark); }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem;
+}
+.contact-info h3 { font-size: 1.5rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+.contact-info p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.7; }
+.contact-items { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem; }
+.contact-item {
+  display: flex; align-items: center; gap: 1rem;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  border-radius: 16px; padding: 1rem 1.2rem; transition: var(--transition);
+}
+.contact-item:hover { border-color: var(--royal-blue); }
+.contact-item-icon {
+  width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px;
+  background: linear-gradient(135deg, var(--royal-blue), #0028cc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: white;
+}
+.contact-item-text h4 { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
+.contact-item-text p { font-size: 0.9rem; color: var(--white); font-weight: 600; }
+.map-box {
+  border-radius: 20px; overflow: hidden; height: 200px;
+  border: 1px solid var(--glass-border);
+  background: var(--dark3); display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: var(--text-muted); cursor: pointer; transition: var(--transition);
+}
+.map-box:hover { border-color: var(--royal-blue); }
+.contact-form { background: var(--dark2); border-radius: 24px; padding: 2.5rem; border: 1px solid var(--glass-border); }
+.contact-form h3 { font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 1.5rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { margin-bottom: 1.2rem; }
+.form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 12px 16px; border-radius: 12px;
+  background: var(--dark3); border: 1px solid var(--glass-border);
+  color: var(--text-main); font-size: 0.9rem; font-family: 'Poppins', sans-serif;
+  outline: none; transition: var(--transition); resize: vertical;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--royal-blue); }
+.form-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--royal-blue), #0028cc);
+  color: white; border: none; padding: 14px;
+  border-radius: 14px; font-size: 0.95rem; font-weight: 700;
+  cursor: pointer; transition: var(--transition); font-family: 'Poppins', sans-serif;
+}
+.form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 30px var(--blue-glow); }
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 1rem; }
+.hours-item { font-size: 0.82rem; color: var(--text-muted); }
+.hours-item span { color: var(--white); font-weight: 600; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark2);
+  border-top: 1px solid var(--glass-border);
+  padding: 5rem 5% 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 3rem; margin-bottom: 4rem;
+}
+.footer-brand { }
+.footer-brand .brand { font-size: 1.5rem; font-weight: 800; color: var(--white); }
+.footer-brand .brand span { color: var(--gold); }
+.footer-brand p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; margin: 1rem 0; max-width: 280px; }
+.social-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.social-link {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--glass); border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); font-size: 1rem; text-decoration: none; transition: var(--transition);
+}
+.social-link:hover { background: var(--royal-blue); color: white; border-color: var(--royal-blue); transform: translateY(-3px); }
+.footer-col h4 { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 1px; }
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 10px; }
+.footer-col a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: var(--transition); }
+.footer-col a:hover { color: var(--gold); padding-left: 6px; }
+.footer-bottom {
+  border-top: 1px solid var(--glass-border);
+  padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-bottom p { font-size: 0.82rem; color: var(--text-muted); }
+.footer-bottom-links { display: flex; gap: 1.5rem; }
+.footer-bottom-links a { font-size: 0.82rem; color: var(--text-muted); text-decoration: none; transition: var(--transition); }
+.footer-bottom-links a:hover { color: var(--gold); }
+
+/* ── FLOATING BUTTONS ── */
+.fab-wrap { position: fixed; bottom: 30px; right: 24px; z-index: 900; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
+.fab {
+  width: 54px; height: 54px; border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; transition: var(--transition); text-decoration: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+.fab-wa { background: #25D366; color: white; }
+.fab-wa:hover { transform: scale(1.1) rotate(-5deg); box-shadow: 0 8px 30px rgba(37,211,102,0.5); }
+.fab-top {
+  width: 44px; height: 44px; background: var(--royal-blue); color: white;
+  opacity: 0; transform: translateY(20px); pointer-events: none;
+}
+.fab-top.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+.fab-top:hover { background: #0028cc; transform: translateY(-3px); }
+
+/* ── AOS ANIMATIONS ── */
+[data-aos] { opacity: 0; transition: opacity 0.7s ease, transform 0.7s ease; }
+[data-aos="fade-up"] { transform: translateY(40px); }
+[data-aos="fade-left"] { transform: translateX(-40px); }
+[data-aos="fade-right"] { transform: translateX(40px); }
+[data-aos="zoom-in"] { transform: scale(0.85); }
+[data-aos].aos-animate { opacity: 1; transform: none; }
+
+/* ── CART DRAWER ── */
+.cart-drawer {
+  position: fixed; top: 0; right: 0; height: 100vh; width: 360px;
+  background: var(--dark2); border-left: 1px solid var(--glass-border);
+  z-index: 1200; transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  display: flex; flex-direction: column; padding: 2rem;
+}
+.cart-drawer.open { transform: translateX(0); }
+.cart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.cart-header h3 { font-size: 1.2rem; font-weight: 700; color: var(--white); }
+.cart-close { background: none; border: none; color: var(--text-muted); font-size: 1.4rem; cursor: pointer; }
+.cart-items { flex: 1; overflow-y: auto; }
+.cart-empty { text-align: center; color: var(--text-muted); padding: 3rem 0; font-size: 0.9rem; }
+.cart-item {
+  display: flex; gap: 12px; padding: 1rem 0;
+  border-bottom: 1px solid var(--glass-border);
+}
+.cart-item-img {
+  width: 56px; height: 56px; border-radius: 12px;
+  background: var(--dark3); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+}
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 0.85rem; font-weight: 600; color: var(--white); margin-bottom: 4px; }
+.cart-item-info p { font-size: 0.8rem; color: var(--gold); font-weight: 700; }
+.cart-item-remove { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.1rem; transition: var(--transition); }
+.cart-item-remove:hover { color: #e53e3e; }
+.cart-footer { border-top: 1px solid var(--glass-border); padding-top: 1.5rem; margin-top: 1rem; }
+.cart-total { display: flex; justify-content: space-between; margin-bottom: 1rem; }
+.cart-total span { font-size: 0.9rem; color: var(--text-muted); }
+.cart-total strong { font-size: 1.1rem; font-weight: 800; color: var(--gold); }
+.btn-checkout {
+  width: 100%; background: linear-gradient(135deg, var(--gold), #a07830);
+  color: var(--black); border: none; padding: 14px; border-radius: 14px;
+  font-size: 0.95rem; font-weight: 800; cursor: pointer; transition: var(--transition); font-family: 'Poppins', sans-serif;
+}
+.btn-checkout:hover { transform: translateY(-2px); box-shadow: 0 10px 30px var(--gold-glow); }
+.overlay-bg {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 1100;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.overlay-bg.active { opacity: 1; pointer-events: all; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--dark2); border: 1px solid var(--glass-border);
+  color: var(--text-main); padding: 12px 24px; border-radius: 12px;
+  font-size: 0.9rem; font-weight: 500; z-index: 2000;
+  opacity: 0; transition: all 0.4s ease; pointer-events: none;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { border-color: #48bb78; color: #48bb78; }
+.toast.error { border-color: #e53e3e; color: #e53e3e; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .about-grid, .finance-grid, .contact-grid { grid-template-columns: 1fr; }
+  .about-visual { max-width: 500px; margin: 0 auto; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .review-card { width: calc(50% - 0.75rem); }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .nav-cta { display: none; }
+  section { padding: 4rem 5%; }
+  .hero-title { font-size: 2.2rem; }
+  .about-cards { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+  .gallery-item:nth-child(5) { grid-column: span 1; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .review-card { width: calc(100% - 0px); }
+  .products-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .form-row { grid-template-columns: 1fr; }
+  .finance-cards { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; max-width: 280px; justify-content: center; }
+  .categories-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .offers-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .cart-drawer { width: 100vw; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">TULJA <span>ELECTRONICS</span></div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- OVERLAY -->
+<div class="overlay-bg" id="overlay-bg" onclick="closeCart()"></div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="search-overlay">
+  <button class="close-search" onclick="closeSearch()"><i class="fa fa-times"></i></button>
+  <div class="search-box">
+    <input type="text" id="search-input" placeholder="Search for products, brands..." autofocus>
+    <button onclick="doSearch()"><i class="fa fa-search"></i></button>
+  </div>
+</div>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobile-nav">
+  <a href="#hero" onclick="closeMobileNav()">Home</a>
+  <a href="#about" onclick="closeMobileNav()">About Us</a>
+  <a href="#categories" onclick="closeMobileNav()">Categories</a>
+  <a href="#offers" onclick="closeMobileNav()">Offers</a>
+  <a href="#products" onclick="closeMobileNav()">Products</a>
+  <a href="#brands" onclick="closeMobileNav()">Brands</a>
+  <a href="#finance" onclick="closeMobileNav()">Finance</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</nav>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <a href="#hero" class="nav-brand">TULJA <span>ELECTRONICS</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#brands">Brands</a></li>
+    <li><a href="#finance">Finance</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-icon-btn" onclick="openSearch()" title="Search"><i class="fa fa-search"></i></button>
+    <button class="nav-icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle Theme"><i class="fa fa-moon"></i></button>
+    <button class="nav-icon-btn" onclick="toggleCart()" title="Cart" style="position:relative">
+      <i class="fa fa-shopping-cart"></i>
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+    <a href="#contact" class="nav-cta">Get Quote</a>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">⭐ Satana's #1 Electronics Store</div>
+    <h1 class="hero-title">
+      <span class="line1">Welcome to</span>
+      <span class="line2">Tulja Electronics</span>
+    </h1>
+    <p class="hero-sub">Your trusted destination for premium electronics — from smartphones to home appliances. Genuine products, unbeatable prices, and hassle-free EMI options.</p>
+    <div class="hero-btns">
+      <a href="#categories" class="btn-primary"><i class="fa fa-bolt"></i> Shop Now</a>
+      <a href="#contact" class="btn-secondary"><i class="fa fa-whatsapp"></i> Contact Us</a>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('stats-section').scrollIntoView({behavior:'smooth'})">
+    <i class="fa fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip" id="stats-section">
+  <div class="stats-grid max-w">
+    <div class="stat-item" data-aos="fade-up">
+      <div class="stat-num" data-target="15000">0</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-item" data-aos="fade-up" data-delay="100">
+      <div class="stat-num" data-target="50000">0</div>
+      <div class="stat-label">Products Sold</div>
+    </div>
+    <div class="stat-item" data-aos="fade-up" data-delay="200">
+      <div class="stat-num" data-target="12">0</div>
+      <div class="stat-label">Years of Experience</div>
+    </div>
+    <div class="stat-item" data-aos="fade-up" data-delay="300">
+      <div class="stat-num" data-target="500">0</div>
+      <div class="stat-label">Brands Available</div>
+    </div>
+    <div class="stat-item" data-aos="fade-up" data-delay="400">
+      <div class="stat-num" data-target="98">0</div>
+      <div class="stat-label">% Satisfaction Rate</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="max-w">
+    <div class="section-header">
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="section-title">About <span>Tulja Electronics</span></h2>
+      <p class="section-sub">Built on trust, driven by technology, dedicated to you.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-visual" data-aos="fade-right">
+        <div class="about-img-wrap">🏪</div>
+        <div class="about-badge-float">
+          <span class="num">12+</span>Years Serving Satana
+        </div>
+      </div>
+      <div class="about-text" data-aos="fade-left">
+        <div class="section-eyebrow">Who We Are</div>
+        <h2 class="section-title" style="text-align:left;font-size:2rem;">Trusted Since <span>2012</span></h2>
+        <p class="lead">Tulja Electronics was founded with a simple vision: to bring the best electronics to the people of Satana at honest prices. What started as a small shop has grown into one of the region's most trusted electronics destinations, serving thousands of happy customers every year.</p>
+        <p class="lead" style="margin-bottom:0;">We believe in transparent pricing, genuine products, and relationships that last. Every customer who walks through our doors is family.</p>
+        <div class="about-cards">
+          <div class="about-card">
+            <div class="about-card-icon">🎯</div>
+            <h4>Our Mission</h4>
+            <p>Deliver premium electronics with honest pricing and exceptional service.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🔭</div>
+            <h4>Our Vision</h4>
+            <p>Be Maharashtra's most trusted electronics partner for every family.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🤝</div>
+            <h4>Our Values</h4>
+            <p>Integrity, transparency, and genuine care for every customer.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">🏆</div>
+            <h4>Why Us</h4>
+            <p>Authorized dealers for 20+ top brands with official warranty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="max-w">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-eyebrow">Shop By Category</div>
+      <h2 class="section-title">Explore Our <span>Categories</span></h2>
+      <p class="section-sub">From the latest smartphones to essential home appliances — we have it all.</p>
+    </div>
+    <div class="categories-grid">
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('phones')">
+        <span class="cat-icon">📱</span>
+        <h3>Smartphones</h3>
+        <p>From ₹5,000</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('phones')">
+        <span class="cat-icon">🍎</span>
+        <h3>iPhones</h3>
+        <p>From ₹49,000</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('accessories')">
+        <span class="cat-icon">🎧</span>
+        <h3>Earbuds</h3>
+        <p>From ₹799</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('accessories')">
+        <span class="cat-icon">⌚</span>
+        <h3>Smart Watches</h3>
+        <p>From ₹1,499</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('accessories')">
+        <span class="cat-icon">🔊</span>
+        <h3>BT Speakers</h3>
+        <p>From ₹999</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('accessories')">
+        <span class="cat-icon">🔋</span>
+        <h3>Power Banks</h3>
+        <p>From ₹599</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('accessories')">
+        <span class="cat-icon">🔌</span>
+        <h3>Chargers</h3>
+        <p>From ₹299</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('accessories')">
+        <span class="cat-icon">🎵</span>
+        <h3>Neckbands</h3>
+        <p>From ₹499</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('accessories')">
+        <span class="cat-icon">📡</span>
+        <h3>Data Cables</h3>
+        <p>From ₹99</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('accessories')">
+        <span class="cat-icon">🛡️</span>
+        <h3>Mobile Covers</h3>
+        <p>From ₹99</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('accessories')">
+        <span class="cat-icon">🔍</span>
+        <h3>Screen Guards</h3>
+        <p>From ₹49</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('tablets')">
+        <span class="cat-icon">💊</span>
+        <h3>Tablets</h3>
+        <p>From ₹9,999</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('laptops')">
+        <span class="cat-icon">💻</span>
+        <h3>Laptops</h3>
+        <p>From ₹24,999</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('appliances')">
+        <span class="cat-icon">📺</span>
+        <h3>Smart TVs</h3>
+        <p>From ₹12,999</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('appliances')">
+        <span class="cat-icon">❄️</span>
+        <h3>Air Conditioners</h3>
+        <p>From ₹28,000</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('appliances')">
+        <span class="cat-icon">🧊</span>
+        <h3>Refrigerators</h3>
+        <p>From ₹15,000</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('appliances')">
+        <span class="cat-icon">👗</span>
+        <h3>Washing Machines</h3>
+        <p>From ₹12,000</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+      <a class="cat-card" href="#products" data-aos="zoom-in" onclick="filterProducts('appliances')">
+        <span class="cat-icon">🏠</span>
+        <h3>Home Appliances</h3>
+        <p>From ₹999</p>
+        <span class="cat-arrow">Shop Now →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MEGA OFFERS -->
+<section id="offers">
+  <div class="max-w">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-eyebrow">Exclusive Deals</div>
+      <h2 class="section-title">Mega <span>Offers</span> for You</h2>
+      <p class="section-sub">Unbeatable deals, flexible payments, and amazing gifts — only at Tulja Electronics.</p>
+    </div>
+    <div class="offers-grid">
+      <div class="offer-card" data-aos="fade-up">
+        <div class="offer-icon">💳</div>
+        <h3>0% Down Payment</h3>
+        <p>Get your dream electronics home today without any upfront payment. Take it home, pay later.</p>
+        <div class="offer-tag">Available Now</div>
+      </div>
+      <div class="offer-card gold-card" data-aos="fade-up" data-delay="100">
+        <div class="offer-icon">🏦</div>
+        <h3>Bajaj Finance Easy EMI</h3>
+        <p>Split your bill into easy monthly installments with our exclusive Bajaj Finance partnership.</p>
+        <div class="offer-tag">3-24 Month EMI</div>
+      </div>
+      <div class="offer-card" data-aos="fade-up" data-delay="200">
+        <div class="offer-icon">⚡</div>
+        <h3>Instant Finance Approval</h3>
+        <p>Get finance approved in minutes right at the store. Minimal paperwork, maximum convenience.</p>
+        <div class="offer-tag">Same Day Approval</div>
+      </div>
+      <div class="offer-card gold-card" data-aos="fade-up" data-delay="300">
+        <div class="offer-icon">🎁</div>
+        <h3>Free Branded Gifts</h3>
+        <p>Every major purchase comes with free branded gifts — earbuds, covers, and more surprises.</p>
+        <div class="offer-tag">On Select Products</div>
+      </div>
+      <div class="offer-card" data-aos="fade-up" data-delay="400">
+        <div class="offer-icon">🎊</div>
+        <h3>Festival Offers</h3>
+        <p>Special discounts and bumper deals during Diwali, Navratri, Ganesh Chaturthi, and more.</p>
+        <div class="offer-tag">Seasonal Deals</div>
+      </div>
+      <div class="offer-card gold-card" data-aos="fade-up" data-delay="500">
+        <div class="offer-icon">🔄</div>
+        <h3>Exchange Offers</h3>
+        <p>Bring your old device and get exciting exchange value. Upgrade without breaking the bank.</p>
+        <div class="offer-tag">Best Exchange Value</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section id="products">
+  <div class="max-w">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-eyebrow">Top Picks</div>
+      <h2 class="section-title">Featured <span>Products</span></h2>
+      <p class="section-sub">Handpicked bestsellers from the world's most trusted brands.</p>
+    </div>
+    <div class="products-filter" data-aos="fade-up">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-btn" onclick="filterProducts('phones', this)">Phones</button>
+      <button class="filter-btn" onclick="filterProducts('laptops', this)">Laptops</button>
+      <button class="filter-btn" onclick="filterProducts('appliances', this)">Appliances</button>
+      <button class="filter-btn" onclick="filterProducts('accessories', this)">Accessories</button>
+    </div>
+    <div class="products-grid" id="products-grid">
+      <!-- Products inserted by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+  <div class="max-w">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-eyebrow">Our Partners</div>
+      <h2 class="section-title">Brands We <span>Carry</span></h2>
+      <p class="section-sub">Authorized dealer for 25+ world-class electronics and appliance brands.</p>
+    </div>
+  </div>
+  <div class="brands-track-wrap" data-aos="fade-up">
+    <div class="brands-track" id="brands1">
+      <div class="brand-pill">🍎 Apple</div>
+      <div class="brand-pill">🌟 Samsung</div>
+      <div class="brand-pill">📱 Vivo</div>
+      <div class="brand-pill">📲 Oppo</div>
+      <div class="brand-pill">🔥 Realme</div>
+      <div class="brand-pill">📡 Xiaomi</div>
+      <div class="brand-pill">1️⃣ OnePlus</div>
+      <div class="brand-pill">📱 Motorola</div>
+      <div class="brand-pill">⭕ Nothing</div>
+      <div class="brand-pill">🌐 Google Pixel</div>
+      <div class="brand-pill">🎵 JBL</div>
+      <div class="brand-pill">⚓ boAt</div>
+      <div class="brand-pill">🎧 Sony</div>
+    </div>
+    <div class="brands-track brands-track2" id="brands2">
+      <div class="brand-pill">📺 LG</div>
+      <div class="brand-pill">❄️ Whirlpool</div>
+      <div class="brand-pill">🏠 Haier</div>
+      <div class="brand-pill">🔧 IFB</div>
+      <div class="brand-pill">⚡ Panasonic</div>
+      <div class="brand-pill">💻 Dell</div>
+      <div class="brand-pill">🖥️ HP</div>
+      <div class="brand-pill">🔴 Lenovo</div>
+      <div class="brand-pill">⌚ Noise</div>
+      <div class="brand-pill">🎯 Fire-Boltt</div>
+      <div class="brand-pill">🌊 TCL</div>
+      <div class="brand-pill">🏆 Voltas</div>
+      <div class="brand-pill">💡 Bajaj</div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCE -->
+<section id="finance">
+  <div class="max-w">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-eyebrow">Easy Payments</div>
+      <h2 class="section-title">Finance <span>Options</span></h2>
+      <p class="section-sub">Flexible payment solutions to fit every budget. Own it today, pay your way.</p>
+    </div>
+    <div class="finance-grid">
+      <div>
+        <div class="finance-cards" data-aos="fade-right">
+          <div class="finance-card">
+            <div class="finance-card-icon">🏦</div>
+            <h3>Bajaj Finance</h3>
+            <p>Up to ₹4 Lakhs | 0% Interest Available</p>
+          </div>
+          <div class="finance-card">
+            <div class="finance-card-icon">💰</div>
+            <h3>HDB Finance</h3>
+            <p>Quick disbursal | Low Documentation</p>
+          </div>
+          <div class="finance-card">
+            <div class="finance-card-icon">🚗</div>
+            <h3>TVS Credit</h3>
+            <p>Flexible tenure | Easy process</p>
+          </div>
+          <div class="finance-card">
+            <div class="finance-card-icon">🏛️</div>
+            <h3>IDFC FIRST Bank</h3>
+            <p>Instant approval | Best rates</p>
+          </div>
+        </div>
+        <div style="margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;" data-aos="fade-up">
+          <div style="text-align:center;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.2rem">
+            <div style="font-size:1.8rem;font-weight:900;color:var(--gold)">⚡</div>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px">Instant Approval</div>
+          </div>
+          <div style="text-align:center;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.2rem">
+            <div style="font-size:1.8rem;font-weight:900;color:var(--gold)">📄</div>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px">Minimal Docs</div>
+          </div>
+          <div style="text-align:center;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.2rem">
+            <div style="font-size:1.8rem;font-weight:900;color:var(--gold)">📉</div>
+            <div style="font-size:0.82rem;color:var(--text-muted);margin-top:4px">Low Interest</div>
+          </div>
+        </div>
+      </div>
+      <div class="emi-calc" data-aos="fade-left">
+        <h3>EMI Calculator</h3>
+        <p>Estimate your monthly payment instantly</p>
+        <div class="calc-field">
+          <label>Product Price (₹)</label>
+          <input type="number" id="calc-price" placeholder="e.g. 50000" min="0">
+        </div>
+        <div class="calc-field">
+          <label>Down Payment (₹)</label>
+          <input type="number" id="calc-down" placeholder="e.g. 0" min="0">
+        </div>
+        <div class="calc-field">
+          <label>Tenure</label>
+          <select id="calc-tenure">
+            <option value="3">3 Months</option>
+            <option value="6" selected>6 Months</option>
+            <option value="9">9 Months</option>
+            <option value="12">12 Months</option>
+            <option value="18">18 Months</option>
+            <option value="24">24 Months</option>
+          </select>
+        </div>
+        <div class="calc-field">
+          <label>Interest Rate (% per annum)</label>
+          <input type="number" id="calc-rate" placeholder="e.g. 0 for no-cost EMI" min="0" value="0">
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;margin-top:0.5rem" onclick="calcEMI()">
+          <i class="fa fa-calculator"></i> Calculate EMI
+        </button>
+        <div class="calc-result" id="calc-result">
+          <div class="emi-amount" id="emi-amount">₹0</div>
+          <p>estimated monthly EMI</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="max-w">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-eyebrow">Our Promise</div>
+      <h2 class="section-title">Why <span>Choose Us</span></h2>
+      <p class="section-sub">We go above and beyond to make your electronics buying experience seamless.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card" data-aos="zoom-in">
+        <div class="why-icon">✅</div>
+        <h3>100% Genuine Products</h3>
+        <p>Every item we sell is authentic, sourced directly from authorized distributors and brands.</p>
+      </div>
+      <div class="why-card" data-aos="zoom-in" data-delay="100">
+        <div class="why-icon">💸</div>
+        <h3>Best Prices Guaranteed</h3>
+        <p>We price-match competition and always give you the best deal in Satana. No hidden charges.</p>
+      </div>
+      <div class="why-card" data-aos="zoom-in" data-delay="200">
+        <div class="why-icon">🛡️</div>
+        <h3>Official Brand Warranty</h3>
+        <p>All products come with full manufacturer warranty. We assist with claims too — free of cost.</p>
+      </div>
+      <div class="why-card" data-aos="zoom-in" data-delay="300">
+        <div class="why-icon">🚀</div>
+        <h3>Fast Delivery</h3>
+        <p>Same-day delivery within Satana. You place the order, we deliver before evening.</p>
+      </div>
+      <div class="why-card" data-aos="zoom-in" data-delay="400">
+        <div class="why-icon">💳</div>
+        <h3>Easy EMI Options</h3>
+        <p>Multiple finance partners, zero-cost EMI, and instant approval right at the store counter.</p>
+      </div>
+      <div class="why-card" data-aos="zoom-in" data-delay="500">
+        <div class="why-icon">🎖️</div>
+        <h3>Expert Support</h3>
+        <p>Our trained staff helps you choose the right product. After-sale support via WhatsApp 24/7.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:var(--black)">
+  <div class="max-w">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-eyebrow">What People Say</div>
+      <h2 class="section-title">Customer <span>Reviews</span></h2>
+      <p class="section-sub">Real feedback from our 15,000+ happy customers.</p>
+    </div>
+    <div class="reviews-slider" data-aos="fade-up">
+      <div class="reviews-track" id="reviews-track">
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">RS</div>
+            <div class="review-meta"><h4>Rahul Sharma</h4><span>iPhone 15 Buyer</span></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Bought my iPhone 15 from Tulja Electronics and the experience was fantastic. Great price, genuine product, and EMI was set up in minutes. Highly recommended!"</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">PJ</div>
+            <div class="review-meta"><h4>Priya Joshi</h4><span>Samsung TV Buyer</span></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The Samsung 55" TV I bought was delivered the same day! Staff was very helpful in choosing the right model. Price was better than any online store."</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">AM</div>
+            <div class="review-meta"><h4>Amit Mane</h4><span>AC + Washing Machine</span></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Bought AC and washing machine together on Bajaj Finance. Zero down payment, smooth EMI process. The team was so patient and professional. 10/10 experience."</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">SK</div>
+            <div class="review-meta"><h4>Sunita Kulkarni</h4><span>Laptop Buyer</span></div>
+          </div>
+          <div class="review-stars">★★★★⭐</div>
+          <p class="review-text">"Got my Dell laptop here for my son's college. Best deal in town with a free laptop bag included! Will definitely come back for more purchases."</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">VR</div>
+            <div class="review-meta"><h4>Vijay Raut</h4><span>Realme Customer</span></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"The staff here truly understands technology. They helped me pick the perfect phone for my budget without any pressure. Great after-sales support on WhatsApp too!"</p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-avatar">ND</div>
+            <div class="review-meta"><h4>Neha Deshmukh</h4><span>Refrigerator Buyer</span></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Excellent experience! Exchange offer was the best in Satana. My old fridge got a great value and I got a brand new LG refrigerator at an amazing price."</p>
+        </div>
+      </div>
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slideReviews(-1)"><i class="fa fa-chevron-left"></i></button>
+      <div class="slider-dots" id="review-dots"></div>
+      <button class="slider-btn" onclick="slideReviews(1)"><i class="fa fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="max-w">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-eyebrow">Visual Showcase</div>
+      <h2 class="section-title">Our <span>Gallery</span></h2>
+      <p class="section-sub">Take a look inside Tulja Electronics — where technology meets elegance.</p>
+    </div>
+    <div class="gallery-grid" data-aos="fade-up">
+      <div class="gallery-item">🏪<div class="gallery-overlay"><span>Store Interior</span></div></div>
+      <div class="gallery-item">📱<div class="gallery-overlay"><span>Smartphones Display</span></div></div>
+      <div class="gallery-item">💻<div class="gallery-overlay"><span>Laptops Corner</span></div></div>
+      <div class="gallery-item">😊<div class="gallery-overlay"><span>Happy Customer</span></div></div>
+      <div class="gallery-item">🎉<div class="gallery-overlay"><span>Festival Offers</span></div></div>
+      <div class="gallery-item">📺<div class="gallery-overlay"><span>TV Wall Display</span></div></div>
+      <div class="gallery-item">❄️<div class="gallery-overlay"><span>AC & Appliances</span></div></div>
+      <div class="gallery-item">🎁<div class="gallery-overlay"><span>Customer Gifting</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="max-w">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-eyebrow">Got Questions?</div>
+      <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+      <p class="section-sub">Everything you need to know before visiting or buying.</p>
+    </div>
+    <div class="faq-list" data-aos="fade-up">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>Do you offer EMI on all products?</span>
+          <div class="faq-icon"><i class="fa fa-plus"></i></div>
+        </div>
+        <div class="faq-a">Yes! We offer EMI on most products above ₹3,000 through Bajaj Finance, HDB Finance, TVS Credit, and IDFC FIRST Bank. We also offer no-cost EMI on select products during special campaigns.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>Are all products 100% genuine and brand new?</span>
+          <div class="faq-icon"><i class="fa fa-plus"></i></div>
+        </div>
+        <div class="faq-a">Absolutely. We are authorized dealers for all the brands we sell. Every product comes factory-sealed with a full manufacturer's warranty. We never sell refurbished products without explicitly stating so.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>Do you provide home delivery in Satana?</span>
+          <div class="faq-icon"><i class="fa fa-plus"></i></div>
+        </div>
+        <div class="faq-a">Yes! We provide same-day home delivery within Satana city for most products. For large appliances like ACs, refrigerators, and washing machines, we also provide free installation service.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>What is your exchange / buyback policy?</span>
+          <div class="faq-icon"><i class="fa fa-plus"></i></div>
+        </div>
+        <div class="faq-a">We offer exchange on smartphones, laptops, and some appliances. Bring your old device to our store and we'll assess it and give you the best exchange value in Satana. The exchange amount can be used toward your new purchase.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>How can I contact you for support after purchase?</span>
+          <div class="faq-icon"><i class="fa fa-plus"></i></div>
+        </div>
+        <div class="faq-a">You can reach us on WhatsApp at any time for after-sales support. We also have a dedicated team that helps with warranty claims and service center coordination — completely free for all our customers.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>Do you price match online prices like Amazon or Flipkart?</span>
+          <div class="faq-icon"><i class="fa fa-plus"></i></div>
+        </div>
+        <div class="faq-a">In most cases, yes! Show us the price on any major platform and we'll do our best to match or beat it. Plus you get the added benefits of instant EMI, exchange value, free gifts, and in-store customer service that online can't offer.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFAQ(this)">
+          <span>What payment methods do you accept?</span>
+          <div class="faq-icon"><i class="fa fa-plus"></i></div>
+        </div>
+        <div class="faq-a">We accept cash, all UPI apps (GPay, PhonePe, Paytm), credit/debit cards, net banking, and finance EMI from multiple partners. We also accept card EMI from all major banks.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="max-w">
+    <div class="section-header" data-aos="fade-up">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2 class="section-title">Contact <span>Us</span></h2>
+      <p class="section-sub">We're here to help. Visit us, call us, or drop a message.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info" data-aos="fade-right">
+        <h3>Visit Tulja Electronics</h3>
+        <p>Come experience our vast showroom with live demonstrations of the latest products. Our experts are ready to help you find the perfect match for your needs and budget.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa fa-map-marker-alt"></i></div>
+            <div class="contact-item-text">
+              <h4>Store Address</h4>
+              <p>Tulja Electronics, TDA Road, Near Mahatma Phule Statue, Near Bus Stand, Satana, Maharashtra 423301</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa fa-phone"></i></div>
+            <div class="contact-item-text">
+              <h4>Phone</h4>
+              <p>+91 99752 78306 | +91 89993 46476</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa fa-whatsapp"></i></div>
+            <div class="contact-item-text">
+              <h4>WhatsApp</h4>
+              <p>+91 99752 78306 (24/7 Support)</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fa fa-envelope"></i></div>
+            <div class="contact-item-text">
+              <h4>Email</h4>
+              <p>info@tuljaelectronics.com</p>
+            </div>
+          </div>
+        </div>
+        <div class="map-box" onclick="window.open('https://maps.google.com/?q=TDA+Road+Near+Mahatma+Phule+Statue+Satana+Maharashtra', '_blank')">
+          <div style="text-align:center">
+            <i class="fa fa-map-marked-alt" style="font-size:2.5rem;color:var(--royal-blue);margin-bottom:10px;display:block"></i>
+            <div style="font-size:0.9rem;font-weight:600;color:var(--white)">View on Google Maps</div>
+            <div style="font-size:0.78rem;margin-top:4px">TDA Road, Near Bus Stand, Satana</div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem">
+          <h4 style="font-size:0.9rem;font-weight:700;color:var(--white);margin-bottom:1rem">Business Hours</h4>
+          <div class="hours-grid">
+            <div class="hours-item">Mon–Sat <span>10:00 AM – 9:00 PM</span></div>
+            <div class="hours-item">Sunday <span>11:00 AM – 8:00 PM</span></div>
+            <div class="hours-item">Holidays <span>11:00 AM – 7:00 PM</span></div>
+            <div class="hours-item">WhatsApp <span>24 / 7</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form" data-aos="fade-left">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="cf-name" placeholder="Rahul Sharma">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="cf-phone" placeholder="+91 99752 78306">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="cf-email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label>What are you interested in?</label>
+          <select id="cf-interest">
+            <option>Smartphone / iPhone</option>
+            <option>Laptop / Tablet</option>
+            <option>Smart TV</option>
+            <option>Air Conditioner</option>
+            <option>Refrigerator / Washing Machine</option>
+            <option>Accessories</option>
+            <option>Finance / EMI Query</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="cf-msg" rows="4" placeholder="Tell us what you need..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()"><i class="fa fa-paper-plane"></i> Send Message</button>
+        <div style="margin-top:1.5rem;text-align:center">
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px">Or reach us directly on WhatsApp</p>
+          <a href="https://wa.me/919975278306" target="_blank" class="btn-primary" style="display:inline-flex;justify-content:center;gap:8px;background:linear-gradient(135deg,#25D366,#128C7E)">
+            <i class="fa fa-whatsapp"></i> Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="max-w">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand">TULJA <span>ELECTRONICS</span></div>
+        <p>Your trusted electronics partner in Satana since 2012. Genuine products, best prices, and unmatched after-sale support. We bring the best technology to your home.</p>
+        <div class="social-links">
+          <a href="#" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#" class="social-link"><i class="fa-brands fa-google"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#offers">Mega Offers</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#brands">Brands</a></li>
+          <li><a href="#finance">Finance</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#categories">Smartphones</a></li>
+          <li><a href="#categories">iPhones</a></li>
+          <li><a href="#categories">Laptops</a></li>
+          <li><a href="#categories">Smart TVs</a></li>
+          <li><a href="#categories">Air Conditioners</a></li>
+          <li><a href="#categories">Refrigerators</a></li>
+          <li><a href="#categories">Accessories</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Us</h4>
+        <ul>
+          <li><a href="tel:+919975278306">📞 +91 99752 78306</a></li>
+          <li><a href="https://wa.me/919975278306">💬 WhatsApp Us</a></li>
+          <li><a href="mailto:info@tuljaelectronics.com">📧 info@tuljaelectronics.com</a></li>
+          <li><a href="#">📍 TDA Road, Near Mahatma Phule Statue, Satana</a></li>
+          <li style="margin-top:12px;color:var(--text-muted);font-size:0.82rem">Mon–Sat: 10AM–9PM</li>
+          <li style="color:var(--text-muted);font-size:0.82rem">Sunday: 11AM–8PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Tulja Electronics. All rights reserved. Made with ❤️ in Satana.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Refund Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="fab-wrap">
+  <button class="fab fab-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <i class="fa fa-chevron-up"></i>
+  </button>
+  <a href="https://wa.me/919975278306" class="fab fab-wa" target="_blank" title="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty">Your cart is empty.<br>Add some products!</div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <strong id="cart-total-price">₹0</strong>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<script>
+// ── PRODUCTS DATA ──
+const products = [
+  { id:1, name:"iPhone 15 128GB", cat:"phones", price:79900, old:84900, disc:6, rating:5, reviews:248, icon:"🍎", tag:"new" },
+  { id:2, name:"Samsung Galaxy S24", cat:"phones", price:74999, old:84999, disc:12, rating:5, reviews:312, icon:"📱", tag:"hot" },
+  { id:3, name:"OnePlus 12 256GB", cat:"phones", price:64999, old:72999, disc:11, rating:5, reviews:189, icon:"1️⃣", tag:"" },
+  { id:4, name:"Vivo V30 Pro 5G", cat:"phones", price:44999, old:49999, disc:10, rating:4, reviews:156, icon:"📱", tag:"" },
+  { id:5, name:"Dell Inspiron 15 Laptop", cat:"laptops", price:52999, old:62999, disc:16, rating:5, reviews:94, icon:"💻", tag:"hot" },
+  { id:6, name:"HP Pavilion x360 i5", cat:"laptops", price:62999, old:74999, disc:16, rating:4, reviews:78, icon:"🖥️", tag:"" },
+  { id:7, name:"Lenovo IdeaPad Slim 5", cat:"laptops", price:48999, old:56999, disc:14, rating:5, reviews:102, icon:"💻", tag:"" },
+  { id:8, name:"Samsung 55\" 4K QLED TV", cat:"appliances", price:64999, old:79999, disc:19, rating:5, reviews:203, icon:"📺", tag:"hot" },
+  { id:9, name:"LG 1.5T 5-Star Split AC", cat:"appliances", price:38999, old:46999, disc:17, rating:5, reviews:167, icon:"❄️", tag:"" },
+  { id:10, name:"Whirlpool 340L Fridge", cat:"appliances", price:32999, old:39999, disc:18, rating:4, reviews:134, icon:"🧊", tag:"" },
+  { id:11, name:"IFB 7kg Front Load WM", cat:"appliances", price:28999, old:35999, disc:19, rating:5, reviews:89, icon:"👗", tag:"" },
+  { id:12, name:"boAt Airdopes 141", cat:"accessories", price:799, old:1299, disc:38, rating:4, reviews:2143, icon:"🎧", tag:"hot" },
+  { id:13, name:"Noise ColorFit Ultra 3", cat:"accessories", price:2499, old:3999, disc:37, rating:4, reviews:876, icon:"⌚", tag:"" },
+  { id:14, name:"Anker 65W GaN Charger", cat:"accessories", price:1499, old:2499, disc:40, rating:5, reviews:542, icon:"🔌", tag:"new" },
+  { id:15, name:"JBL Flip 6 BT Speaker", cat:"accessories", price:8499, old:10999, disc:23, rating:5, reviews:445, icon:"🔊", tag:"" },
+  { id:16, name:"Realme GT 5 Pro", cat:"phones", price:34999, old:41999, disc:17, rating:4, reviews:267, icon:"🔥", tag:"" },
+];
+
+let cart = [];
+let wishlist = [];
+let currentSlide = 0;
+let activeFilter = 'all';
+
+// ── RENDER PRODUCTS ──
+function renderProducts(filter='all') {
+  const grid = document.getElementById('products-grid');
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" data-id="${p.id}" data-aos="zoom-in">
+      <div class="product-img">
+        ${p.icon}
+        <div class="badge-wrap">
+          ${p.disc > 0 ? `<span class="badge badge-discount">-${p.disc}%</span>` : ''}
+          ${p.tag === 'new' ? `<span class="badge badge-new">NEW</span>` : ''}
+          ${p.tag === 'hot' ? `<span class="badge" style="background:var(--gold);color:var(--black)">HOT</span>` : ''}
+        </div>
+        <button class="wishlist-btn ${wishlist.includes(p.id)?'active':''}" onclick="toggleWishlist(${p.id}, this)" title="Wishlist">
+          <i class="fa${wishlist.includes(p.id)?'s':'-regular'} fa-heart"></i>
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-rating">
+          <div class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5-Math.floor(p.rating))}</div>
+          <span class="count">(${p.reviews.toLocaleString()})</span>
+        </div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">
+          <span class="price-now">₹${p.price.toLocaleString()}</span>
+          <span class="price-old">₹${p.old.toLocaleString()}</span>
+        </div>
+        <button class="btn-buy" onclick="addToCart(${p.id})"><i class="fa fa-cart-plus"></i> Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+  observeAOS();
+}
+
+function filterProducts(cat, btn) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderProducts(cat);
+  setTimeout(() => document.getElementById('products').scrollIntoView({behavior:'smooth'}), 50);
+}
+
+// ── CART ──
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(x => x.id === id);
+  if (existing) { existing.qty = (existing.qty || 1) + 1; }
+  else { cart.push({...p, qty:1}); }
+  updateCartUI();
+  showToast(`✅ ${p.name} added to cart!`, 'success');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s,x) => s + x.qty, 0);
+  document.getElementById('cart-count').textContent = count;
+  const list = document.getElementById('cart-items-list');
+  const total = cart.reduce((s,x) => s + x.price * x.qty, 0);
+  if (cart.length === 0) {
+    list.innerHTML = '<div class="cart-empty">Your cart is empty.<br>Add some products!</div>';
+    document.getElementById('cart-total-price').textContent = '₹0';
+  } else {
+    list.innerHTML = cart.map(x => `
+      <div class="cart-item">
+        <div class="cart-item-img">${x.icon}</div>
+        <div class="cart-item-info">
+          <h4>${x.name}</h4>
+          <p>₹${x.price.toLocaleString()} × ${x.qty}</p>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${x.id})"><i class="fa fa-times"></i></button>
+      </div>
+    `).join('');
+    document.getElementById('cart-total-price').textContent = '₹'+total.toLocaleString();
+  }
+}
+
+function toggleCart() {
+  document.getElementById('cart-drawer').classList.toggle('open');
+  document.getElementById('overlay-bg').classList.toggle('active');
+}
+
+function closeCart() {
+  document.getElementById('cart-drawer').classList.remove('open');
+  document.getElementById('overlay-bg').classList.remove('active');
+}
+
+function checkout() {
+  if (cart.length === 0) { showToast('Cart is empty!', 'error'); return; }
+  showToast('🎉 Thank you! We\'ll contact you shortly.', 'success');
+  setTimeout(() => { cart = []; updateCartUI(); closeCart(); }, 800);
+}
+
+// ── WISHLIST ──
+function toggleWishlist(id, btn) {
+  if (wishlist.includes(id)) {
+    wishlist = wishlist.filter(x => x !== id);
+    btn.classList.remove('active');
+    btn.innerHTML = '<i class="fa-regular fa-heart"></i>';
+    showToast('Removed from wishlist');
+  } else {
+    wishlist.push(id);
+    btn.classList.add('active');
+    btn.innerHTML = '<i class="fas fa-heart"></i>';
+    showToast('❤️ Added to wishlist!', 'success');
+  }
+}
+
+// ── TOAST ──
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.className = 'toast ' + type, 2600);
+}
+
+// ── REVIEWS SLIDER ──
+function initSlider() {
+  const cards = document.querySelectorAll('.review-card');
+  const dots = document.getElementById('review-dots');
+  let perView = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+  const total = Math.ceil(cards.length / perView);
+  dots.innerHTML = '';
+  for (let i = 0; i < total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goToSlide(i);
+    dots.appendChild(d);
+  }
+  cards.forEach(c => { c.style.width = `calc(${100/perView}% - ${(perView-1)*1.5/perView}rem)`; });
+}
+
+function goToSlide(idx) {
+  const cards = document.querySelectorAll('.review-card');
+  let perView = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+  const total = Math.ceil(cards.length / perView);
+  currentSlide = Math.max(0, Math.min(idx, total - 1));
+  const pct = currentSlide * (100 / perView) * perView;
+  document.getElementById('reviews-track').style.transform = `translateX(-${currentSlide * (100/perView) * perView}%)`;
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i === currentSlide));
+}
+
+function slideReviews(dir) {
+  let perView = window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+  const total = Math.ceil(document.querySelectorAll('.review-card').length / perView);
+  goToSlide((currentSlide + dir + total) % total);
+}
+
+// ── FAQ ──
+function toggleFAQ(el) {
+  const item = el.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── STATS COUNTER ──
+function animateStats() {
+  document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+    const target = parseInt(el.dataset.target);
+    const step = target / 60;
+    let current = 0;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current).toLocaleString();
+      if (current >= target) { el.textContent = target.toLocaleString() + (el.dataset.target == 98 ? '' : '+'); clearInterval(timer); }
+    }, 30);
+  });
+}
+
+// ── THEME TOGGLE ──
+function toggleTheme() {
+  document.body.classList.toggle('light-mode');
+  const icon = document.querySelector('#theme-toggle i');
+  icon.className = document.body.classList.contains('light-mode') ? 'fa fa-sun' : 'fa fa-moon';
+}
+
+// ── SEARCH ──
+function openSearch() {
+  document.getElementById('search-overlay').classList.add('active');
+  setTimeout(() => document.getElementById('search-input').focus(), 100);
+}
+function closeSearch() { document.getElementById('search-overlay').classList.remove('active'); }
+function doSearch() {
+  const q = document.getElementById('search-input').value.trim();
+  if (q) { closeSearch(); showToast(`Searching for "${q}"...`); }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSearch(); closeMobileNav(); } });
+
+// ── MOBILE NAV ──
+function toggleMobileNav() {
+  document.getElementById('mobile-nav').classList.toggle('open');
+  const hb = document.getElementById('hamburger');
+  hb.classList.toggle('active');
+}
+function closeMobileNav() {
+  document.getElementById('mobile-nav').classList.remove('open');
+}
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  const fab = document.getElementById('scroll-top');
+  fab.classList.toggle('visible', window.scrollY > 400);
+});
+
+// ── EMI CALCULATOR ──
+function calcEMI() {
+  const price = parseFloat(document.getElementById('calc-price').value) || 0;
+  const down = parseFloat(document.getElementById('calc-down').value) || 0;
+  const months = parseInt(document.getElementById('calc-tenure').value);
+  const rate = parseFloat(document.getElementById('calc-rate').value) || 0;
+  const principal = price - down;
+  if (principal <= 0) { showToast('Please enter a valid price', 'error'); return; }
+  let emi;
+  if (rate === 0) { emi = principal / months; }
+  else {
+    const r = rate / (12 * 100);
+    emi = principal * r * Math.pow(1+r, months) / (Math.pow(1+r, months) - 1);
+  }
+  document.getElementById('emi-amount').textContent = '₹' + Math.round(emi).toLocaleString();
+  const res = document.getElementById('calc-result');
+  res.style.display = 'block';
+  res.style.animation = 'fadeUp 0.4s ease';
+}
+
+// ── CONTACT FORM ──
+function submitForm() {
+  const name = document.getElementById('cf-name').value.trim();
+  const phone = document.getElementById('cf-phone').value.trim();
+  if (!name || !phone) { showToast('Please fill name and phone number', 'error'); return; }
+  showToast('✅ Message sent! We\'ll call you within 30 minutes.', 'success');
+  ['cf-name','cf-phone','cf-email','cf-msg'].forEach(id => document.getElementById(id).value = '');
+}
+
+// ── PARTICLES ──
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 200 + 60;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;top:${Math.random()*100}%;
+      animation-delay:${Math.random()*5}s;
+      animation-duration:${8+Math.random()*6}s;
+      opacity:${0.04 + Math.random()*0.08};
+    `;
+    container.appendChild(p);
+  }
+}
+
+// ── AOS ──
+function observeAOS() {
+  const els = document.querySelectorAll('[data-aos]');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('aos-animate'); }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  els.forEach(el => obs.observe(el));
+}
+
+// ── DUPLICATE BRANDS FOR MARQUEE ──
+function dupBrands() {
+  ['brands1','brands2'].forEach(id => {
+    const el = document.getElementById(id);
+    el.innerHTML += el.innerHTML;
+  });
+}
+
+// ── BRANDS PAUSE ON HOVER ──
+function setupBrandsPause() {
+  document.querySelectorAll('.brands-track').forEach(track => {
+    track.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
+    track.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+  });
+}
+
+// ── STATS INTERSECTION ──
+function observeStats() {
+  const strip = document.getElementById('stats-section');
+  let fired = false;
+  const obs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting && !fired) { fired = true; animateStats(); }
+  }, {threshold: 0.4});
+  obs.observe(strip);
+}
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 2000);
+});
+
+// ── INIT ──
+createParticles();
+renderProducts('all');
+dupBrands();
+setupBrandsPause();
+observeStats();
+initSlider();
+window.addEventListener('resize', initSlider);
+setTimeout(observeAOS, 100);
+</script>
+</body>
+</html>
